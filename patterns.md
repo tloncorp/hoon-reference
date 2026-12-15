@@ -1017,6 +1017,8 @@ Hoon has no exceptions. Errors either crash the computation or are handled struc
 =^  caz  this  p.res                     ::  succeeded: use result
 ```
 
+**Caveat: `.^` scries cannot be caught with `mule` or `mole`.** A `.^` that fails (an unrunning agent, a missing path, or a scry endpoint returning `~`) crashes the event at the runtime/kernel boundary rather than producing a catchable `%|` or `~`. Guard `.^` scries with a `%gu` / `%u` existence scry or a directory/list scry first instead of wrapping them in `mule` or `mole`.
+
 ### Logging Errors Without Crashing
 
 ```hoon
