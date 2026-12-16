@@ -1017,7 +1017,7 @@ Hoon has no exceptions. Errors either crash the computation or are handled struc
 =^  caz  this  p.res                     ::  succeeded: use result
 ```
 
-**Caveat: `.^` scries cannot be caught with `mule` or `mole`.** A `.^` that fails (an unrunning agent, a missing path, or a scry endpoint returning `~`) crashes the event at the runtime/kernel boundary rather than producing a catchable `%|` or `~`. Guard `.^` scries with a `%gu` / `%u` existence scry or a directory/list scry first instead of wrapping them in `mule` or `mole`.
+**Caveat: `.^` scries cannot be caught with `mule` or `mole`.** A `.^` that fails (an unrunning agent, a missing path, or a scry endpoint returning `~`) crashes the event at the runtime/kernel boundary rather than producing a catchable `%|` or `~`. Check that the target agent is running with `.^(? %gu /=agent=/$)` (answered by Gall itself, so it cannot crash), then guard per-item reads with a deeper `%u` or list/directory scry that the agent is known to serve.
 
 ### Logging Errors Without Crashing
 
